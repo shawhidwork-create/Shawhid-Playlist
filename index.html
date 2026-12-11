@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f7f7">
+<title>SHAWHID'S PLAYLIST</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f7f7f7;color:#171717;padding-bottom:105px}
+header{padding:24px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:850;letter-spacing:-.8px}
+.logo span{color:#fa3158}
+.profile{width:36px;height:36px;border-radius:50%;background:#fa3158;color:white;display:grid;place-items:center;font-weight:800}
+main{max-width:850px;margin:auto;padding:0 16px}
+.hero{margin:8px 0 20px;padding:27px 21px;border-radius:20px;color:white;background:linear-gradient(135deg,#fa3158,#9b174b,#28152c)}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;opacity:.8;margin-bottom:12px}
+.hero h1{font-size:32px;line-height:1.1;letter-spacing:-1.4px}
+.hero p{font-size:12px;margin-top:10px;opacity:.85}
+.hero .count{font-size:11px;font-weight:800;margin-top:20px}
+.search{display:flex;align-items:center;background:#e9e9eb;border-radius:12px;padding:0 13px;margin:20px 0 28px}
+.search span{font-size:20px;color:#777}
+.search input{border:0;outline:0;background:transparent;width:100%;padding:13px 9px;font-size:14px}
+.section{margin-bottom:30px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.heading h2{font-size:21px;letter-spacing:-.7px}
+.heading small{font-size:11px;font-weight:800;color:#fa3158}
+.artist-name{font-size:17px;font-weight:850;margin-bottom:3px}
+.artist-sub{font-size:11px;color:#888;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 11px}
+.card{min-width:0}
+.cover{width:100%;aspect-ratio:1/1;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;color:white;box-shadow:0 4px 12px #00000012}
+.cover:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff35;border-radius:8px}
+.cover:after{content:"♫";position:absolute;right:2px;bottom:-22px;font-size:75px;color:#ffffff20}
+.cover span{font-size:clamp(10px,3vw,16px);font-weight:900;text-align:center;padding:5px;z-index:1;overflow-wrap:anywhere}
+.x{background:linear-gradient(145deg,#171717,#555)}
+.stan{background:linear-gradient(145deg,#a92335,#24111d)}
+.g{background:linear-gradient(145deg,#4946a6,#111)}
+.info{padding:7px 1px 0}
+.info h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info p{font-size:10px;color:#888;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.select{border:0;background:#ededee;color:#fa3158;border-radius:20px;padding:7px 9px;font-size:9px;font-weight:850;margin-top:7px}
+.empty{text-align:center;color:#888;padding:25px;display:none}
+.player{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(15px);border-top:1px solid #e7e7e7;padding:11px 15px 18px;z-index:5}
+.player-inner{max-width:850px;margin:auto;display:flex;align-items:center;gap:11px}
+.player-cover{width:43px;height:43px;border-radius:9px;background:linear-gradient(135deg,#fa3158,#31152d);color:white;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.player-info{flex:1;min-width:0}
+.player-info h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-info p{font-size:10px;color:#888;margin-top:4px}
+.spotify{border:0;border-radius:20px;background:#fa3158;color:white;padding:10px 14px;font-size:11px;font-weight:850}
+footer{text-align:center;color:#999;font-size:10px;padding:20px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 15px}.hero h1{font-size:42px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SHAWHID<span>'S</span> PLAYLIST</div>
+<div class="profile">S</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="eyebrow">YOUR PERSONAL MUSIC SPACE</div>
+<h1>Music.<br>On Repeat.</h1>
+<p>A collection of sounds that define the vibe.</p>
+<div class="count">23 SONGS · 3 ARTISTS</div>
+</section>
+
+<div class="search">
+<span>⌕</span>
+<input id="search" placeholder="Search songs or artists...">
+</div>
+
+<section class="section" id="xxx-section">
+<div class="heading"><h2>Featured Artist</h2><small>07 TRACKS</small></div>
+<div class="artist-name">XXXTENTACION</div>
+<div class="artist-sub">Emotions in every track.</div>
+<div class="grid" id="xxx-cards"></div>
+</section>
+
+<section class="section" id="stan-section">
+<div class="heading"><h2>Underground Vibes</h2><small>10 TRACKS</small></div>
+<div class="artist-name">MC STAN</div>
+<div class="artist-sub">Desi hip-hop collection.</div>
+<div class="grid" id="stan-cards"></div>
+</section>
+
+<section class="section" id="g-section">
+<div class="heading"><h2>More Music</h2><small>06 TRACKS</small></div>
+<div class="artist-name">GAUNTLET</div>
+<div class="artist-sub">Another side of the playlist.</div>
+<div class="grid" id="g-cards"></div>
+</section>
+
+<div class="empty" id="empty">No songs found.</div>
+<footer>MADE FOR THE LOVE OF MUSIC · SHAWHID</footer>
+</main>
+
+<div class="player">
+<div class="player-inner">
+<div class="player-cover">♫</div>
+<div class="player-info">
+<h3 id="playing-title">Select a song</h3>
+<p id="playing-artist">Your playlist awaits</p>
+</div>
+<button class="spotify" onclick="openSpotify()">SPOTIFY ↗</button>
+</div>
+</div>
+
+<script>
+const collections=[
+{
+artist:"XXXTENTACION",
+type:"x",
+target:"xxx-cards",
+section:"xxx-section",
+songs:["HOPE","BAD","SAD","EX BITCH","Before I close my eyes","CHANGES","REVENGE"]
+},
+{
+artist:"MC STAN",
+type:"stan",
+target:"stan-cards",
+section:"stan-section",
+songs:["TADIPAAR","NANCHAKU","ASTAGFIRULLAH","AMIN","KHAJWE VICHAAR","EK DIN PYAAR","NUSTA PAISA","911 PORSCHE","REHMANI KEEDHA","MEHFEEL"]
+},
+{
+artist:"GAUNTLET",
+type:"g",
+target:"g-cards",
+section:"g-section",
+songs:["C++","HOLY MOOT","MDH","DOREMON DISS","CHEESE CAKE","MAMTA'S INTERLUDE"]
+}
+];
+
+let selectedSong=null;
+
+function selectSong(song,artist){
+selectedSong={song,artist};
+document.getElementById("playing-title").textContent=song;
+document.getElementById("playing-artist").textContent=artist;
+}
+
+function openSpotify(){
+if(!selectedSong){
+alert("Select a song first!");
+return;
+}
+const query=encodeURIComponent(selectedSong.artist+" "+selectedSong.song);
+window.open("https://open.spotify.com/search/"+query,"_blank");
+}
+
+function createCard(song,artist,type){
+const card=document.createElement("div");
+card.className="card";
+
+const cover=document.createElement("div");
+cover.className="cover "+type;
+
+const text=document.createElement("span");
+text.textContent=song;
+cover.appendChild(text);
+
+const info=document.createElement("div");
+info.className="info";
+
+const title=document.createElement("h3");
+title.textContent=song;
+
+const artistName=document.createElement("p");
+artistName.textContent=artist;
+
+const button=document.createElement("button");
+button.className="select";
+button.textContent="SELECT SONG";
+button.addEventListener("click",()=>selectSong(song,artist));
+
+info.append(title,artistName,button);
+card.append(cover,info);
+return card;
+}
+
+function renderSongs(filter=""){
+let total=0;
+
+collections.forEach(group=>{
+const container=document.getElementById(group.target);
+container.innerHTML="";
+
+group.songs.forEach(song=>{
+const matches=(song+" "+group.artist).toLowerCase().includes(filter.toLowerCase());
+if(!matches)return;
+container.appendChild(createCard(song,group.artist,group.type));
+total++;
+});
+
+document.getElementById(group.section).style.display=
+container.children.length?"block":"none";
+});
+
+document.getElementById("empty").style.display=total?"none":"block";
+}
+
+document.getElementById("search").addEventListener("input",e=>{
+renderSongs(e.target.value.trim());
+});
+
+renderSongs();
+</script>
+</body>
+</html>
+
